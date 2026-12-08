@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro generated files and cache
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# VS Code settings
+.vscode/
+
+# macOS-specific files
+.DS_Store
