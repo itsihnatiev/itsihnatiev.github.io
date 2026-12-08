@@ -1,0 +1,10 @@
+---
+import { siteConfig } from "@/shared/config";
+import { Container } from "@/shared/ui";
+---
+
+<footer class="text-sm text-neutral-500">
+  <Container class="py-6">
+    &copy; {`${new Date().getFullYear()} ${siteConfig.name}`}
+  </Container>
+</footer>

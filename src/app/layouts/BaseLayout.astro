@@ -1,0 +1,60 @@
+---
+import "../styles/global.css";
+
+import { Font } from "astro:assets";
+
+import { Footer } from "@/widgets/footer";
+import { Header } from "@/widgets/header";
+
+import { siteConfig } from "@/shared/config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonical = true,
+} = Astro.props;
+
+const pageTitle = title
+  ? siteConfig.title.template.replace("%s", title)
+  : siteConfig.title.default;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+
+    {canonical && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <Font cssVariable="--font-inter" preload />
+  </head>
+
+  <body class="bg-neutral-50 text-neutral-900 antialiased">
+    <div class="flex min-h-dvh flex-col">
+      <Header />
+
+      <main class="min-w-0 flex-1">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+  </body>
+</html>

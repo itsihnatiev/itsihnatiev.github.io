@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Design tokens */
+@theme inline {
+  /* Inter is loaded via the Astro Fonts API (see `fonts` in astro.config.mjs) */
+  --font-sans: var(--font-inter);
+}

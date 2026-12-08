@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["font-semibold", className]} {...rest}>
+  <span class="text-red-600">its</span>ihnatiev
+</span>
