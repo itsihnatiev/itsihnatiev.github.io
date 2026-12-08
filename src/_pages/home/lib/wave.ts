@@ -26,7 +26,7 @@ const DEPTH = 14;
 const LINE_OPACITY = 0.22;
 
 /**
- * Share of the remaining distance the swell covers each frame,
+ * Share of the remaining distance the swell covers per 60 fps frame,
  * both toward the pointer and in height
  */
 const SWELL_EASE = 0.04;
@@ -201,14 +201,24 @@ export function startWave(canvas: HTMLCanvasElement, still: boolean) {
     visible = entry.isIntersecting;
   }).observe(canvas);
 
+  let last = 0;
+
   renderer.setAnimationLoop((time) => {
+    // Capped so a long pause does not snap the swell in one frame
+    const frames = Math.min(time - last, 100) / (1000 / 60);
+
+    last = time;
+
     if (!visible) return;
+
+    // The same easing per second on 60 Hz and 120 Hz screens
+    const ease = 1 - (1 - SWELL_EASE) ** frames;
 
     const { uTime, uSwell } = material.uniforms;
 
     uTime.value = time / 1000;
-    uSwell.value += (swellTarget - uSwell.value) * SWELL_EASE;
-    pointer.lerp(target, SWELL_EASE);
+    uSwell.value += (swellTarget - uSwell.value) * ease;
+    pointer.lerp(target, ease);
     render();
   });
 }
