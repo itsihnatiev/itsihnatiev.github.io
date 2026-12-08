@@ -2,6 +2,33 @@
 import { Container } from "@/shared/ui";
 ---
 
-<Container class="py-24">
-  <h1>Home</h1>
-</Container>
+<section class="relative isolate min-h-[70svh] overflow-hidden">
+  <canvas
+    data-wave
+    class="pointer-events-none absolute inset-0 -z-10 size-full text-neutral-900 mask-[linear-gradient(to_bottom,transparent,black_45%,black_70%,transparent)]"
+    aria-hidden="true"
+  ></canvas>
+
+  <Container class="py-24">
+    <h1>Home</h1>
+  </Container>
+</section>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-wave]");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // three.js loads after the page, so the text paints first
+  if (canvas) {
+    addEventListener("load", async () => {
+      try {
+        const { startWave } = await import("../lib/wave");
+
+        startWave(canvas, still);
+      } catch {
+        // no WebGL: the page reads the same without the wave
+        canvas.remove();
+      }
+    });
+  }
+</script>
