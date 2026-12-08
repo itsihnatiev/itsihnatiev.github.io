@@ -16,7 +16,7 @@ import { Container } from "@/shared/ui";
 
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>("[data-wave]");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   // three.js loads after the page, so the text paints first
   if (canvas) {
@@ -24,7 +24,7 @@ import { Container } from "@/shared/ui";
       try {
         const { startWave } = await import("../lib/wave");
 
-        startWave(canvas, still);
+        startWave(canvas, reducedMotion);
       } catch {
         // no WebGL: the page reads the same without the wave
         canvas.remove();

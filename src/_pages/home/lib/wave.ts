@@ -123,9 +123,12 @@ function toColor(css: string) {
  * Starts a slow wireframe swell on the canvas, colored by its CSS `color`.
  *
  * @param canvas - Canvas to draw on; its parent receives the pointer events
- * @param still - Draw one still frame instead of animating, for reduced motion
+ * @param reducedMotion - While it matches, the wave holds still on its last frame
  */
-export function startWave(canvas: HTMLCanvasElement, still: boolean) {
+export function startWave(
+  canvas: HTMLCanvasElement,
+  reducedMotion: MediaQueryList,
+) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
@@ -170,8 +173,6 @@ export function startWave(canvas: HTMLCanvasElement, still: boolean) {
   // Also fires once on observe, which draws the first frame
   new ResizeObserver(resize).observe(canvas);
 
-  if (still) return;
-
   // Pointer x maps across the grid, y toward and away from the viewer;
   // the factors keep the swell inside the visible part of the grid
   const onPointerMove = (e: PointerEvent) => {
@@ -209,7 +210,7 @@ export function startWave(canvas: HTMLCanvasElement, still: boolean) {
 
     last = time;
 
-    if (!visible) return;
+    if (!visible || reducedMotion.matches) return;
 
     // The same easing per second on 60 Hz and 120 Hz screens
     const ease = 1 - (1 - SWELL_EASE) ** frames;
